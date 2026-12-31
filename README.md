@@ -9,6 +9,7 @@
 [![MCP server](https://img.shields.io/badge/MCP-server-8A2BE2.svg)](https://modelcontextprotocol.io)
 [![No GPU](https://img.shields.io/badge/GPU-not%20needed-success.svg)](#built-for-low-end-pcs)
 [![tests](https://github.com/ryman-dev/oreille-mcp/actions/workflows/tests.yml/badge.svg)](https://github.com/ryman-dev/oreille-mcp/actions/workflows/tests.yml)
+[![ryman-dev/oreille-mcp MCP server](https://glama.ai/mcp/servers/ryman-dev/oreille-mcp/badges/score.svg)](https://glama.ai/mcp/servers/ryman-dev/oreille-mcp)
 
 </div>
 
