@@ -43,6 +43,24 @@ def test_prepare_wav_resamples_to_mono_16k(tmp_path):
     assert title == "stereo.wav"
 
 
+def test_prepare_wav_decodes_mp3(tmp_path):
+    import subprocess
+
+    src_wav = tmp_path / "src.wav"
+    t = np.arange(44100 * 2) / 44100
+    tone = (0.2 * np.sin(2 * np.pi * 440.0 * t)).astype(np.float32)
+    sf.write(src_wav, np.column_stack([tone, tone]), 44100)
+    src_mp3 = tmp_path / "clip.mp3"
+    subprocess.run(
+        [audio._ffmpeg(), "-y", "-loglevel", "error", "-i", str(src_wav), str(src_mp3)],
+        check=True,
+    )
+    wav, title = audio.prepare_wav(str(src_mp3), start=0.25, duration=1.0)
+    out, sr = sf.read(wav)
+    assert sr == SR and out.ndim == 1 and abs(len(out) - SR) < 1000
+    assert title == "clip.mp3"
+
+
 def test_measure_voice_pitch_and_pauses(tmp_path):
     path = tmp_path / "voice.wav"
     words = _voice_like(path)
