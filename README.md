@@ -22,7 +22,7 @@ Paste a YouTube link into Claude and ask what the narrator sounds like. Without 
 - 🔊 **background sounds**: 527 AudioSet tags, such as music, laughter, breathing, applause and sirens
 - 🖼️ **a spectrogram image** with the pitch curve, so multimodal models can *look* at the sound
 
-![oreille spectrogram output](docs/spectrogram.png)
+![Spectrogram showing the audio loudness curve, frequency energy over time, and the detected voice pitch curve](docs/spectrogram.png)
 
 It runs **100% locally, on CPU, with no API key**, and it was built and tested on a 2019 laptop with 6 GB of RAM.
 
@@ -89,6 +89,37 @@ Options:
 - `track`: `"original"`, or a language code for dubbed tracks.
 - `language`: forces the spoken language if detection is wrong.
 - `whisper_model`: `tiny`, `base` or `small`.
+
+## Reading a spectrogram
+
+You can request the image on its own with the MCP `spectrogram` tool. For example, ask your MCP client to call:
+
+```json
+{
+  "jsonrpc": "2.0",
+  "id": 1,
+  "method": "tools/call",
+  "params": {
+    "name": "spectrogram",
+    "arguments": {
+      "source": "interview.mp3",
+      "start": 30,
+      "duration": 20
+    }
+  }
+}
+```
+
+The same tool accepts a YouTube URL instead of a local filename. The example above analyses a 20-second excerpt beginning 30 seconds into the file. The `listen` tool also includes a spectrogram alongside its transcript, voice measures and sound tags.
+
+In the image:
+
+- **Time** runs from left to right, showing when each sound occurs in the excerpt.
+- **Frequency** runs from low to high on the spectrogram's vertical axis. The coloured/bright areas show where more sound energy is present; darker areas show less.
+- **The pitch curve** follows the estimated fundamental frequency of the voice. Its movement can help reveal rising and falling intonation; gaps generally indicate places where no confident voiced pitch was detected.
+- **The loudness curve** at the top gives a quick view of quieter and louder moments.
+
+You can use the plot to spot pauses, compare pitch movement across phrases, and see how much energy is present at different frequencies. It is a visual aid, not a definitive interpretation of the audio. **Background music lowers the accuracy of pitch tracking**, so treat the pitch curve cautiously when music or other sounds overlap speech.
 
 ## Example output
 
