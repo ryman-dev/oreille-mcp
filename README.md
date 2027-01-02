@@ -120,6 +120,41 @@ language en (100%) | 152 words | 3.81 words/s
 
 ## Other MCP clients
 
+### Claude Code (worked example)
+
+Add `oreille` for your user account (available in every project):
+
+```bash
+claude mcp add --scope user oreille -- oreille-mcp
+```
+
+Add it for a single project instead (creates `.mcp.json` in the project root so you can commit it for your team):
+
+```bash
+claude mcp add --scope project oreille -- oreille-mcp
+```
+
+Confirm Claude Code can see the server and its tools:
+
+```bash
+claude mcp list
+claude mcp get oreille
+```
+
+Inside a Claude Code session, run `/mcp` to verify `oreille` is connected and exposes `listen`, `transcribe`, `compare_voices`, and `spectrogram`.
+
+**If `oreille-mcp` is not found or blocked on Windows:**
+- Make sure the Python scripts directory where `pip` installed `oreille-mcp` is on your `PATH`, or run it through Python directly:
+  ```bash
+  claude mcp add --scope user oreille -- python -m oreille_mcp
+  ```
+- If `ffmpeg` is not on your `PATH`, pass `OREILLE_FFMPEG` via `-e`:
+  ```bash
+  claude mcp add --scope user -e OREILLE_FFMPEG="/path/to/ffmpeg" oreille -- oreille-mcp
+  ```
+
+### Claude Desktop, Cursor, and other clients
+
 Claude Desktop, Cursor, or anything that speaks MCP:
 
 ```json
