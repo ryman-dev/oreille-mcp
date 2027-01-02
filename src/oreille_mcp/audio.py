@@ -38,7 +38,10 @@ def home() -> Path:
 def _ffmpeg() -> str:
     exe = os.environ.get("OREILLE_FFMPEG") or shutil.which("ffmpeg")
     if not exe:
-        raise RuntimeError("ffmpeg not found: install it or set OREILLE_FFMPEG to its path.")
+        raise RuntimeError(
+            "ffmpeg was not found on your PATH. Install ffmpeg (https://ffmpeg.org/download.html), "
+            "or set OREILLE_FFMPEG to the full path of your ffmpeg executable."
+        )
     return exe
 
 
@@ -92,7 +95,10 @@ def _download(url: str, track: str) -> tuple[Path, str]:
     title_file.write_text(title, encoding="utf-8")
     files = [p for p in folder.glob(f"{key}.*") if p.suffix not in (".wav", ".part", ".title")]
     if not files:
-        raise RuntimeError("Download failed: no audio file received.")
+        raise RuntimeError(
+            f"Download finished for {url} (track={track}), but no audio file was saved. "
+            "Try confirming the URL is public and playable, or update yt-dlp."
+        )
     return files[0], title
 
 
@@ -108,7 +114,10 @@ def prepare_wav(source: str, start: float = 0, duration: float | None = None,
     else:
         raw = Path(source).expanduser().resolve()
         if not raw.exists():
-            raise FileNotFoundError(f"File not found: {raw}")
+            raise FileNotFoundError(
+                f"Audio file not found at {raw}. Check the path for typos, wrap spaces in quotes, "
+                "or confirm the file exists before retrying."
+            )
         title = raw.name
 
     key = hashlib.sha1(str(raw).encode()).hexdigest()[:8]
